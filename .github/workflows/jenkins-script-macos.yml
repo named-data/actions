@@ -30,14 +30,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-14, xcode: '15.4'} # Based on LLVM 16
           - {os: macos-15, xcode: '16.2'} # Based on LLVM 17
           - {os: macos-15, xcode: '16.4'} # Based on LLVM 19
           - {os: macos-26, xcode: '26.6'} # Based on LLVM 21
-          - {os: xcode-27, xcode: '27'} # Based on LLVM 21
+          - {os: xcode-27, xcode: '27.2'} # Based on LLVM 21
     steps:
       - name: Set up Xcode
-        if: startsWith(matrix.os, 'macos-')
         uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
           xcode-version: ${{ matrix.xcode }}
